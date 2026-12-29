@@ -941,3 +941,52 @@ textarea.titleinput {
     display: none;
   }
 }
+.authpage {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: calc(20px + env(safe-area-inset-top)) 18px
+    calc(20px + env(safe-area-inset-bottom));
+  max-width: none;
+  background:
+    linear-gradient(0deg, var(--bg) 22%, transparent 90%),
+    url("/alba.webp") right 30% top/auto 76% no-repeat;
+}
+.dark .authpage {
+  background-color: var(--bg);
+  background-blend-mode: normal, soft-light;
+}
+.authpage .access {
+  margin: auto;
+  width: 100%;
+  max-width: 410px;
+  padding: clamp(20px, 5vw, 34px);
+  gap: 18px;
+  box-shadow: 0 14px 55px #2220400b;
+}
+.authpage .brand {
+  margin-bottom: 8px;
+}
+.authpage h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  margin-bottom: 9px;
+}
+.authpage p,
+.conflict p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.authpage .primary {
+  height: 46px;
+  font-size: 16px;
+}
+.conflict {
+  z-index: 101;
+}
+.conflict p {
+  margin-top: 8px;
+}
+.conflict button {
+  font-size: 14px;
+}

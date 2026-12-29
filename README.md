@@ -2,7 +2,7 @@
 
 Tu día, en orden.
 
-Aplicación personal en español para móvil, tableta y escritorio. React y TypeScript con Vite, Dexie sobre IndexedDB, TipTap, Lucide, Geist y Workbox. El cliente funciona sin servidor de aplicación. Se puede añadir autenticación y sincronización con Supabase.
+Aplicación personal en español para móvil, tableta y escritorio. React y TypeScript con Vite, Dexie sobre IndexedDB, TipTap, Lucide, Geist y Workbox. El cliente funciona sin servidor de aplicación. La versión publicada usa Supabase para autenticación y sincronización privada.
 
 ## GitHub Pages
 
@@ -12,11 +12,11 @@ El código fuente está en `main`. GitHub Pages sirve la raíz de `gh-pages`, qu
 
 Para actualizar la publicación desde una copia limpia de `main` en Linux o macOS, ejecuta `npm ci`, `npm run build:pages` y publica el contenido de `dist-pages/`, incluido `.nojekyll`, en la raíz de `gh-pages`. Un cambio en el código fuente por sí solo no actualiza el sitio.
 
-El sitio público incluye únicamente la aplicación y datos de demostración. El almacenamiento local pertenece al origen del navegador. No publiques copias JSON ni credenciales en ninguna rama. Otros proyectos servidos desde el mismo dominio de GitHub Pages comparten el origen, por lo que conviene mantener todos ellos bajo tu control.
+El sitio sirve la aplicación y la clave pública de Supabase. El acceso a los datos exige una sesión del propietario. El almacenamiento local pertenece al origen del navegador. No publiques copias JSON ni credenciales en ninguna rama. Otros proyectos servidos desde el mismo dominio de GitHub Pages comparten el origen, por lo que conviene mantener todos ellos bajo tu control.
 
 ## Primer uso
 
-1. Abre la aplicación en un navegador normal. La primera carga necesita conexión. El nombre Alex y los ejemplos iniciales permiten probarla con las fechas de la semana actual.
+1. Abre la aplicación en un navegador normal. La primera carga necesita conexión. En la edición privada, ingresá el correo y el código inicial, elegí una contraseña de al menos 12 caracteres y usala en los demás dispositivos. Si se ofrece **Incorporar mis datos**, aceptá en cada dispositivo que contenga tareas personales. La importación omite los ejemplos, conserva la copia anterior y evita duplicar los elementos con el mismo identificador. En modo local se incluyen ejemplos con fechas de la semana actual.
 2. Entra en **Más → Configuración** o pulsa el avatar. Cambia tu nombre, la zona horaria y el tema. El botón **Eliminar datos de ejemplo** conserva los elementos que hayas creado. Las ediciones de ejemplos siguen formando parte de la demostración. Duplica primero los que quieras conservar.
 3. Pulsa **+** y escribe un título. Prueba «Entregar informe el viernes a las 18:00». Antes de guardar puedes corregir la fecha y la hora o pulsar **Ignorar**. También se reconocen hoy, mañana, pasado mañana, días de la semana, fechas numéricas y «en 3 días». Una tarea sin fecha aparece en la bandeja.
 4. Para destacar hasta tres tareas, abre los puntos de **Prioridades**. Desliza una fila hacia la derecha para completar o hacia la izquierda para ver opciones. También puedes mantener pulsado el título. Para cambiar el orden manual, arrastra desde el círculo o usa Subir y Bajar. En Inicio, desliza la semana o toca la fecha para desplazarte.
@@ -59,11 +59,11 @@ La vista previa de Cloud depende de la disponibilidad y autenticación del entor
 
 1. Crea un proyecto Supabase. En Authentication crea tu usuario de correo y contraseña desde el panel de administración y desactiva los registros nuevos y el acceso anónimo. La aplicación solo incluye inicio de sesión.
 2. En SQL Editor ejecuta una vez [server/schema.sql](server/schema.sql). Define las tablas y las políticas de propietario. Un usuario autenticado solo puede acceder a sus filas.
-3. Copia .env.example a .env.local y configura VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY con la URL y la clave pública de tu proyecto. Si usas un proveedor de alojamiento, define esas variables en el entorno de compilación. Nunca incluyas una clave de servicio o privada en variables VITE_.
-4. Vuelve a compilar y publicar. Inicia sesión y espera el estado **Sincronizado** en Configuración. Para importar el contenido local, restaura tu copia JSON una vez en esa cuenta.
-5. Verifica con otro dispositivo. El cliente guarda en IndexedDB y comprueba la revisión remota al recuperar conexión y cada 15 segundos. Si dos dispositivos cambian la misma copia, elige cuál conservar. No se fusionan automáticamente. Exporta antes de resolver el conflicto. El cierre de sesión conserva la caché local por usuario en el dispositivo.
+3. Copia .env.example a .env.pages.local para GitHub Pages o a .env.local para todos los entornos y configura VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY con la URL y la clave pública de tu proyecto. Si usas un proveedor de alojamiento, define esas variables en el entorno de compilación. Nunca incluyas una clave de servicio o privada en variables VITE_.
+4. Vuelve a compilar y publicar. Inicia sesión y espera el estado **Sincronizado** en Configuración. Para importar datos locales, usá la opción Incorporar mis datos en el primer inicio de sesión de cada navegador. La restauración JSON reemplaza toda la cuenta.
+5. Verifica con otro dispositivo. El cliente guarda en IndexedDB y comprueba la revisión remota al recuperar conexión y cada 10 segundos con la ventana visible. Las ediciones en elementos distintos se combinan automáticamente. Si ambos dispositivos cambian el mismo elemento, elegí qué versión preferís para ese conflicto. El cierre de sesión conserva la caché local por usuario en el dispositivo.
 
-La sincronización usa una instantánea por cuenta, pensada para uso personal. No se ha probado con un proyecto externo en esta entrega.
+La sincronización usa una instantánea por cuenta, pensada para uso personal. El despliegue privado se probó con una cuenta temporal en dos sesiones independientes. En esta instalación dedicada, [server/lock-signups.sql](server/lock-signups.sql) impide nuevas altas en Auth después de crear la cuenta. No lo apliques a proyectos compartidos. Solo el administrador puede volver a habilitar nuevas altas retirando ese bloqueo.
 
 ## Avisos con la aplicación cerrada
 
@@ -78,4 +78,4 @@ Dentro de alba los avisos funcionan con la página activa. El navegador puede su
 
 `npm test` prueba el modelo de fechas, cambios horarios, recurrencias y excepciones. Para las pruebas de interfaz deja la compilación servida en el puerto 4174 y ejecuta `npm run test:ui` en otra terminal. Los scripts usan Chromium en /usr/bin/chromium. Puedes cambiarlo con CHROMIUM y elegir otro servidor con URL. Las capturas se escriben en tests/screens.
 
-Se comprobaron siete tamaños de ventana entre 320 × 568 y 1440 × 900, gestos táctiles emulados, altura reducida para el teclado, texto largo, temas, formularios, restauración, recarga sin conexión y requisitos de instalación de Chromium. Queda por comprobar el teclado real, la vibración y la instalación en dispositivos físicos, además de la autenticación, sincronización y entrega push con credenciales reales.
+Se comprobaron siete tamaños de ventana entre 320 × 568 y 1440 × 900, gestos táctiles emulados, altura reducida para el teclado, texto largo, temas, formularios, restauración, recarga sin conexión y requisitos de instalación de Chromium. Queda por comprobar el teclado real, la vibración y la instalación en dispositivos físicos, además de la entrega push en segundo plano. La prueba de sincronización usa tests/cloud.mjs con una cuenta descartable y las variables ALBA_TEST_EMAIL, ALBA_TEST_PASSWORD y URL.

@@ -9,6 +9,7 @@ create table public.alba_push (
  subscription jsonb not null,
  constraint push_endpoint check(endpoint = subscription->>'endpoint')
 );
+create index alba_push_owner_idx on public.alba_push(owner);
 alter table public.alba enable row level security;
 alter table public.alba_push enable row level security;
 revoke all on public.alba, public.alba_push from public, anon, authenticated;

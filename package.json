@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:ui": "node tests/install.mjs && node tests/flows.mjs && node tests/advanced.mjs && node tests/mobile.mjs",
-    "build:pages": "tsc --noEmit && ALBA_BASE=/Alba/ vite build --outDir dist-pages && touch dist-pages/.nojekyll"
+    "build:pages": "tsc --noEmit && ALBA_BASE=/Alba/ vite build --mode pages --outDir dist-pages && touch dist-pages/.nojekyll"
   },
   "keywords": [],
   "author": "",
